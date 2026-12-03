@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="350" viewBox="0 0 500 350">
+  <rect width="500" height="350" fill="#8e44ad"/>
+  <polygon points="250,50 150,250 350,250" fill="#f1c40f"/>
+  <text x="50%" y="90%" fill="#fff" font-size="20" font-family="Arial" text-anchor="middle">Geometría del Alma</text>
+</svg>

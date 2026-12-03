@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="350" viewBox="0 0 600 350">
+  <rect width="600" height="350" fill="#34495e"/>
+  <path d="M 0 175 Q 150 0 300 175 T 600 175" fill="transparent" stroke="#1abc9c" stroke-width="10"/>
+  <text x="50%" y="90%" fill="#fff" font-size="20" font-family="Arial" text-anchor="middle">Olas de Tiempo</text>
+</svg>

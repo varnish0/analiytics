@@ -1,0 +1,755 @@
+/* Reset y variables base (Minimalismo Apple/Nothing) */
+:root {
+    --cherry-red: #ff2a4b; /* Acento rojo cherry vibrante */
+    --glass-bg: rgba(20, 20, 20, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #050505; /* Deep dark Apple style */
+    color: var(--text-primary);
+    overflow: hidden; 
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Background Blobs para efecto Liquid Glass / Refracción */
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: -1;
+    opacity: 0.6;
+    animation: float 25s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--cherry-red), transparent 70%);
+    top: -200px;
+    left: -100px;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #220005, transparent 70%);
+    bottom: -150px;
+    right: 15vw;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(150px, 80px) scale(1.1); }
+}
+
+/* Glassmorphism Classes (Liquid Glass) */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Layout Wrapper */
+.layout-wrapper {
+    display: flex;
+    flex-direction: row; 
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* Botones flotantes (Toggles) */
+.glass-btn {
+    position: fixed;
+    top: 2rem;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.glass-btn .line {
+    width: 22px;
+    height: 1.5px;
+    background: var(--text-primary);
+    border-radius: 2px;
+}
+
+.toggle-left { left: 2rem; }
+.toggle-right { right: 2rem; font-family: monospace; font-weight: 300;}
+
+/* Header (Izquierda) */
+.header-container { position: relative; z-index: 999; }
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 200px;
+    padding: 4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--glass-border);
+    border-top: none;
+    border-bottom: none;
+    border-left: none;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-header.hidden { transform: translateX(-100%); }
+
+.main-header nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.main-header nav a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-weight: 200;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+.main-header nav a:hover, .main-header nav a.active {
+    color: var(--text-primary);
+}
+
+.main-header nav a:hover::after, .main-header nav a.active::after {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cherry-red);
+    box-shadow: 0 0 10px var(--cherry-red);
+}
+
+/* Footer (Derecha) */
+.footer-container { position: relative; z-index: 999; }
+
+.main-footer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 1px solid var(--glass-border);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.main-footer.hidden { transform: translateX(100%); }
+
+.main-footer p {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-weight: 300;
+}
+
+/* Contenedor central */
+.horizontal-scroll-container {
+    flex-grow: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    scroll-behavior: smooth;
+    /* Ocultar barra de scroll para máximo minimalismo */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory; /* Scroll Magnético */
+}
+.horizontal-scroll-container::-webkit-scrollbar { display: none; }
+
+/* Vistas / Páginas */
+.section-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    min-width: 100vw; 
+    padding: 0 20vw; /* Mucho espacio en blanco, centrado perceptualmente */
+    flex-shrink: 0;
+    text-align: left;
+}
+
+.section-content h1 {
+    font-size: 5rem;
+    font-weight: 200;
+    letter-spacing: -2px;
+    margin-bottom: 2rem;
+    line-height: 1.1;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.section-content h1 span {
+    color: var(--cherry-red);
+    font-weight: 400;
+}
+
+.section-content p {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    max-width: 650px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+}
+
+/* Galería Horizontal en Museum */
+.museum-gallery {
+    display: flex;
+    gap: 4rem;
+    margin-top: 2rem;
+    align-items: center;
+}
+
+.museum-gallery img {
+    height: 55vh;
+    border-radius: 20px; 
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    border: 1px solid var(--glass-border);
+    filter: saturate(0.8) contrast(1.1);
+}
+
+.museum-gallery img:hover {
+    transform: scale(1.03) translateY(-10px);
+    filter: saturate(1.2) contrast(1.1);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.content-list {
+    text-align: left;
+    margin-bottom: 3rem;
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+    list-style-type: none;
+}
+
+.content-list li {
+    margin-bottom: 1.5rem;
+    position: relative;
+    padding-left: 30px;
+}
+
+.content-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    background: var(--cherry-red);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--cherry-red);
+}
+
+/* Botones estilo Apple / Nothing */
+.btn {
+    display: inline-block;
+    padding: 1.2rem 3.5rem;
+    background: transparent;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 400;
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid var(--glass-border);
+    border-radius: 50px; 
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.btn:hover {
+    background: var(--cherry-red);
+    border-color: var(--cherry-red);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(255, 42, 75, 0.4);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   ESTILOS FASES CONTACTO (Magnetic Scroll & Surfing Title)
+   ========================================= */
+
+.contact-wrapper {
+    display: flex;
+    flex-direction: row;
+    min-width: max-content;
+}
+
+.surfing-title-container {
+    position: sticky;
+    left: 12vw; /* Se mantiene fijo a la izquierda */
+    width: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.surfing-title {
+    font-size: 7rem;
+    font-weight: 200;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: -3px;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+
+.surfing-title .char {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, color 0.25s ease;
+    transition-delay: calc(var(--char-index) * 0.02s);
+}
+
+.surfing-title .highlight {
+    color: var(--cherry-red);
+    font-weight: 600;
+}
+
+.surfing-title.is-surfing .char {
+    transform: translateY(-20px) scale(0.95) skewX(-15deg);
+    opacity: 0.3;
+    color: #fff; /* Efecto espuma: las rojas se vuelven blancas al surfear */
+}
+
+.contact-phase {
+    width: 100vw; 
+    height: 100vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 50vw; /* Empuja los inputs a la mitad derecha */
+    padding-top: 15vh; /* Baja ligeramente las cajas para que no crucen el centro del título */
+    position: relative;
+    scroll-snap-align: center;
+}
+
+/* Campos de formulario ultra-minimalistas */
+.minimal-form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+}
+
+.minimal-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 1rem 0;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.4rem; /* Reducido para dar mucho más "aire" respecto al círculo */
+    font-weight: 200;
+    outline: none;
+    transition: all 0.4s ease;
+    border-radius: 0;
+    text-align: center; /* Centrado absoluto */
+    background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    background-size: 100% 1px;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    letter-spacing: 1px;
+}
+
+/* Forzar centrado del texto de fecha en Safari/Chrome */
+input[type="date"]::-webkit-datetime-edit,
+input[type="time"]::-webkit-datetime-edit {
+    width: 100%;
+    text-align: center;
+}
+
+/* Volver invisible el icono del calendario para que no empuje el texto hacia la izquierda, pero manteniéndolo clickeable a la derecha */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    position: absolute;
+    right: 0;
+    opacity: 0; 
+    cursor: pointer;
+}
+
+.minimal-input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 200;
+}
+
+.minimal-input:focus {
+    background-image: linear-gradient(90deg, transparent, var(--cherry-red), transparent);
+    box-shadow: 0 15px 15px -15px rgba(255, 42, 75, 0.3);
+    transform: translateY(-2px);
+}
+
+.minimal-textarea {
+    height: 100px;
+    resize: none;
+}
+
+.arrow-indicator {
+    position: absolute;
+    right: 15vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: slide-arrow 2s infinite ease-in-out;
+}
+
+.arrow-indicator svg {
+    width: 50px;
+    height: 50px;
+    stroke: var(--cherry-red);
+    opacity: 0.8;
+}
+
+@keyframes slide-arrow {
+    0% { transform: translateX(0); opacity: 0.2; }
+    50% { transform: translateX(20px); opacity: 1; }
+    100% { transform: translateX(0); opacity: 0.2; }
+}
+
+/* =========================================
+   ESTILOS FASES RESERVA (Circular Progressive Text)
+   ========================================= */
+
+.booking-wrapper {
+    display: flex;
+    flex-direction: row;
+    min-width: max-content;
+}
+
+.circular-header-container {
+    position: sticky;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    margin-right: -100vw; /* EVITA QUE EL HEADER OCUPE 100VW Y EMPUJE EL MODO NORMAL */
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 0; 
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.circular-text-svg {
+    position: absolute;
+    width: 95vh; /* Se asegura de ser enorme pero visible en pantalla, rodeando el centro */
+    height: 95vh;
+}
+
+.circular-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+    fill: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.9; /* Bien legible al no estar detrás de cajas */
+    transition: font-size 0.3s ease;
+}
+
+.booking-phase {
+    width: 100vw; 
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    scroll-snap-align: center;
+    z-index: 10; 
+}
+
+/* --- Estados Cinematográficos y Aparición de Inputs --- */
+
+.straight-title-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.circular-text-svg {
+    position: absolute;
+    width: 95vh; 
+    height: 95vh;
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.booking-phase .minimal-form-group {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.booking-phase.is-active .minimal-form-group {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+.booking-phase .arrow-indicator {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.booking-phase.is-active .arrow-indicator {
+    opacity: 1;
+}
+
+/* =========================================
+   ESTILOS ABOUT US (Timeline)
+   ========================================= */
+.timeline-wrapper {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-left: 45vw; /* Mucho espacio para el título gigante */
+    gap: 15vw;
+}
+
+.timeline-intro {
+    position: absolute;
+    top: 50%;
+    left: 5vw;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+.timeline-intro h1 {
+    font-size: 5rem;
+    font-weight: 200;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 45vw; /* Empieza exactamente después de todo el bloque del título */
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.2), transparent);
+    z-index: 1;
+}
+
+.timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: var(--cherry-red);
+    box-shadow: 0 0 10px var(--cherry-red);
+    width: 0%; 
+    z-index: 2;
+    transition: width 0.3s ease-out;
+}
+
+.timeline-node {
+    position: relative;
+    z-index: 3;
+    height: 100vh;
+    width: 320px;
+    flex-shrink: 0;
+}
+
+.timeline-node .node-content {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 2.5rem;
+    border-radius: 20px;
+    text-align: center;
+    color: var(--text-primary);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timeline-node.top .node-content {
+    bottom: 50%;
+    margin-bottom: 40px;
+    transform: translateY(40px);
+}
+
+.timeline-node.bottom .node-content {
+    top: 50%;
+    margin-top: 40px;
+    transform: translateY(-40px);
+}
+
+.timeline-node.visible.top .node-content,
+.timeline-node.visible.bottom .node-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.node-year {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--cherry-red);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 15px rgba(255,42,75,0.4);
+}
+
+.node-title {
+    font-size: 1.5rem;
+    font-weight: 200;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.node-desc {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.node-point {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #111;
+    border: 2px solid rgba(255,255,255,0.2);
+    z-index: 5;
+    transition: all 0.4s ease;
+}
+
+.timeline-node.visible .node-point {
+    background: var(--cherry-red);
+    border-color: var(--cherry-red);
+    box-shadow: 0 0 30px rgba(255, 42, 75, 0.8);
+}
+
+/* =========================================
+   ESTILOS MUSEUM (Galería Parallax Sin Texto)
+   ========================================= */
+.gallery-wrapper {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10vw;
+}
+
+.gallery-track {
+    display: flex;
+    align-items: center;
+    gap: 8vw;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    flex-shrink: 0;
+    transition: filter 0.8s ease, box-shadow 0.8s ease;
+    filter: grayscale(100%) brightness(0.4);
+}
+
+.gallery-item:hover,
+.gallery-item.in-focus {
+    filter: grayscale(0%) brightness(1.2);
+    box-shadow: 0 0 50px rgba(255, 42, 75, 0.3); /* Glow sutil Cherry Red */
+}
+
+.gallery-item img {
+    height: 100%;
+    width: 130%; /* Extra ancho para el recorrido parallax */
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: -15%;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Ritmo visual desfasado */
+.gallery-item.size-s {
+    width: 30vw;
+    height: 40vh;
+    margin-top: 25vh;
+}
+.gallery-item.size-m {
+    width: 45vw;
+    height: 60vh;
+}
+.gallery-item.size-l {
+    width: 65vw;
+    height: 80vh;
+    margin-bottom: 10vh;
+}
